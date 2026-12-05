@@ -78,6 +78,8 @@ header.nav {
   transition: border-color .2s var(--ease);
 }
 header.nav.scrolled { border-bottom-color: var(--border); }
+header.nav .wrap { max-width: none; padding: 0 20px; }
+@media (min-width: 768px) { header.nav .wrap { padding: 0 40px; } }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .brand { font-family: var(--font-mono); font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 15px; }
 .brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
@@ -335,10 +337,10 @@ footer { padding: 32px 0 48px; color: var(--fg-3); font-size: 14px; }
   <div class="wrap nav-inner">
     <nav aria-label="Principal">
       <ul class="nav-links">
-        <li><a href="#sobre"><span class="n">01</span>Sobre</a></li>
-        <li><a href="#stack"><span class="n">02</span>Stack</a></li>
-        <li><a href="#projetos"><span class="n">03</span>Projetos</a></li>
-        <li><a href="#experiencia"><span class="n">04</span>Experiência</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#experiencia">Experiência</a></li>
       </ul>
     </nav>
     <a class="btn btn-primary btn-sm" href="#contato">Contato</a>
@@ -380,7 +382,7 @@ footer { padding: 32px 0 48px; color: var(--fg-3); font-size: 14px; }
   <section class="block" id="sobre" aria-labelledby="sobre-t">
     <div class="wrap about-grid">
       <div class="about-text reveal">
-        <p class="eyebrow">01 / sobre</p>
+        <p class="eyebrow">sobre</p>
         <h2 id="sobre-t">Do dado bruto ao insight</h2>
         <p>Trabalho na área de <strong>Inteligência de Dados do Shibata Supermercados</strong>, usando SQL, Looker e automação de processos para transformar dados em informação útil para a tomada de decisão.</p>
         <p>Curso Análise e Desenvolvimento de Sistemas na UMC, com estudos direcionados para Análise e Engenharia de Dados.</p>
@@ -398,7 +400,7 @@ footer { padding: 32px 0 48px; color: var(--fg-3); font-size: 14px; }
   <!-- ================= STACK ================= -->
   <section class="block" id="stack" aria-labelledby="stack-t">
     <div class="wrap">
-      <p class="eyebrow">02 / stack</p>
+      <p class="eyebrow">stack</p>
       <h2 id="stack-t">Ferramentas do dia a dia</h2>
       <p class="section-lead">As tecnologias que uso nos meus projetos e estudos.</p>
       <div class="skills">
@@ -439,7 +441,7 @@ footer { padding: 32px 0 48px; color: var(--fg-3); font-size: 14px; }
   <!-- ================= PROJETOS ================= -->
   <section class="block" id="projetos" aria-labelledby="proj-t">
     <div class="wrap">
-      <p class="eyebrow">03 / projetos</p>
+      <p class="eyebrow">projetos</p>
       <h2 id="proj-t">Projetos em destaque</h2>
       <p class="section-lead">Projetos do meu GitHub, com código aberto para quem quiser ver.</p>
 
@@ -605,7 +607,7 @@ footer { padding: 32px 0 48px; color: var(--fg-3); font-size: 14px; }
   <!-- ================= FORMAÇÃO / EXPERIÊNCIA ================= -->
   <section class="block" id="experiencia" aria-labelledby="exp-t">
     <div class="wrap">
-      <p class="eyebrow">04 / experiência</p>
+      <p class="eyebrow">experiência</p>
       <h2 id="exp-t">Trajetória</h2>
       <p class="section-lead">Onde trabalhei e o que fiz.</p>
       <ol class="timeline">
@@ -656,7 +658,7 @@ footer { padding: 32px 0 48px; color: var(--fg-3); font-size: 14px; }
   <section class="block" id="contato" aria-labelledby="ct-t">
     <div class="wrap">
       <div class="contact-card reveal">
-        <p class="eyebrow">05 / contato</p>
+        <p class="eyebrow">contato</p>
         <h2 id="ct-t">Vamos conversar?</h2>
         <p class="section-lead">Estou aberto a vagas, estágios e trocas sobre dados. Me chama no LinkedIn.</p>
         <div class="hero-cta" style="justify-content:center">
