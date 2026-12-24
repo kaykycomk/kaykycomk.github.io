@@ -146,7 +146,7 @@ details[open] { padding-bottom: 2rem; }
 /* Outros projetos */
 .outros .largura { padding-top: 0; }
 .outros ul { margin-top: 1.75rem; border-bottom: 1px solid var(--linha); }
-.outros li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto; gap: .35rem clamp(1.5rem, 4vw, 4rem); align-items: baseline; padding-block: 1.35rem; border-top: 1px solid var(--linha); }
+.outros li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 13.5rem; gap: .35rem clamp(1.5rem, 4vw, 4rem); align-items: baseline; padding-block: 1.35rem; border-top: 1px solid var(--linha); }
 .outros li p { color: var(--tinta-2); }
 .outros .links a { display: inline-block; padding-block: .5rem; color: var(--destaque); }
 .proximos { margin-top: 1.75rem; }
