@@ -143,15 +143,13 @@ details[open] { padding-bottom: 2rem; }
 .soma { margin-top: .6rem; color: var(--tinta-2); }
 .veredito { margin-top: 1.5rem; font-size: 1.25rem; font-weight: 700; }
 
-/* Web: as duas imagens têm a mesma altura (1,6 : 0,61) */
-.web .largura { display: grid; grid-template-columns: minmax(0, 2.62fr) minmax(0, 1fr); gap: 2.25rem clamp(1.25rem, 3vw, 2.5rem); padding-top: 0; }
-.web h2, .proximos { grid-column: 1 / -1; }
-.web img { width: 100%; border-radius: 4px; }
-.web h3 { margin: 1.1rem 0 .3rem; }
-.web article p { color: var(--tinta-2); }
-.links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
-.links a { padding-block: .6rem; color: var(--destaque); }
-.proximos { font-size: 1.125rem; }
+/* Outros projetos */
+.outros .largura { padding-top: 0; }
+.outros ul { margin-top: 1.75rem; border-bottom: 1px solid var(--linha); }
+.outros li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto; gap: .35rem clamp(1.5rem, 4vw, 4rem); align-items: baseline; padding-block: 1.35rem; border-top: 1px solid var(--linha); }
+.outros li p { color: var(--tinta-2); }
+.outros .links a { display: inline-block; padding-block: .5rem; color: var(--destaque); }
+.proximos { margin-top: 1.75rem; }
 
 /* Ferramentas */
 .ferramentas { background: var(--nevoa); }
@@ -183,7 +181,7 @@ footer { margin-top: clamp(3.5rem, 8vw, 7rem); color: var(--ardosia-texto); font
   nav ul { gap: 0 1.1rem; }
   .abertura-texto { padding-block: 1.5rem 0; }
   .abertura > img { align-self: end; justify-self: end; width: min(100%, 600px); }
-  .resposta, .promocao .largura, .bastidores .largura, .web .largura, .trajetoria .largura, dl { grid-template-columns: minmax(0, 1fr); }
+  .resposta, .promocao .largura, .bastidores .largura, .outros li, .trajetoria .largura, dl { grid-template-columns: minmax(0, 1fr); }
   .promocao-texto { display: contents; }
   .promocao h2 { order: -2; }
   .promocao-texto > p:not(.nota) { order: -1; margin-top: -1rem; }
@@ -191,7 +189,6 @@ footer { margin-top: clamp(3.5rem, 8vw, 7rem); color: var(--ardosia-texto); font
   .testes, table, .promocao-texto > .nota { margin-top: 0; }
   .cupom { width: 100%; max-width: 27rem; }
   .sobre { position: static; }
-  .web article:nth-of-type(2) img { max-width: 60%; }
 }
 @media (max-width: 640px) {
   .acoes { gap: .75rem; }
