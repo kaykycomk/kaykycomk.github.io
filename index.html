@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kayky Rodrigues · Analista de Dados</title>
 <meta name="description" content="Portfólio de Kayky Rodrigues, Analista de Dados focado em Análise e Engenharia de Dados.">
-<meta name="theme-color" content="#0a0b0d">
+<meta name="theme-color" content="#111a2b">
 <meta property="og:title" content="Kayky Rodrigues · Analista de Dados">
 <meta property="og:description" content="Projetos, ferramentas e trajetória em Análise e Engenharia de Dados.">
 <meta property="og:type" content="website">
@@ -27,25 +27,87 @@
       <li><a href="#contato">Contato</a></li>
     </ul>
   </nav>
-  <div class="moldura"><div class="painel">
   <div class="abertura-texto">
     <h1>Olá, eu sou Kayky. Transformo dados em decisões.</h1>
     <p>Analista de Dados na Inteligência de Dados do Shibata Supermercados. Trabalho com SQL, Looker e automação.</p>
     <div class="acoes">
-      <a class="botao claro" href="https://www.linkedin.com/in/kaykycomk/" target="_blank" rel="noopener">Falar no LinkedIn</a>
+      <a class="botao azul" href="https://www.linkedin.com/in/kaykycomk/" target="_blank" rel="noopener">Falar no LinkedIn</a>
       <a class="botao contorno" href="#projetos">Ver projetos</a>
     </div>
   </div>
-  <!-- Para trocar a foto, substitua o arquivo foto.jpg -->
-  <img src="foto.jpg" width="460" height="460" alt="Kayky Rodrigues de perfil, com terno azul e gravata, em frente a uma parede azul" fetchpriority="high">
-  </div></div>
+  <!-- Foto sem fundo. A original está em foto.jpg -->
+  <img src="assets/foto-recorte.webp" width="460" height="460" alt="Kayky Rodrigues de perfil, com terno azul e gravata" fetchpriority="high">
 </header>
 
 <main id="conteudo">
 
+  <!-- Demonstração com os produtos do Controle de Estoque -->
+  <section class="gondola" aria-labelledby="gondola-t">
+    <div class="largura">
+      <h2 id="gondola-t">Do dado bruto ao insight</h2>
+      <p class="intro">Uma gôndola com 30 produtos é só uma lista. Escolha uma pergunta e veja o que ela responde.</p>
+      <div class="perguntas" role="group" aria-label="Perguntas sobre o estoque">
+        <button type="button" data-pergunta="acabando" aria-pressed="false">O que está acabando?</button>
+        <button type="button" data-pergunta="valor" aria-pressed="false">Onde está o dinheiro parado?</button>
+        <button type="button" data-pergunta="caros" aria-pressed="false">Quais são os mais caros?</button>
+        <button type="button" data-pergunta="tudo" aria-pressed="true">Ver a lista original</button>
+      </div>
+      <div class="resposta">
+        <p id="resposta" role="status">30 produtos na ordem do cadastro, sem nenhuma resposta ainda.</p>
+        <pre tabindex="0" role="region" aria-label="Consulta SQL equivalente"><code id="sql">SELECT * FROM produtos;</code></pre>
+      </div>
+      <ul class="etiquetas" id="etiquetas">
+        <li data-id="1" data-preco="25.50" data-qtd="3"><span class="nome">Arroz</span><span class="preco"><small>R$</small> 25<sup>,50</sup></span><span class="info">3 no estoque</span></li>
+        <li data-id="2" data-preco="12.30" data-qtd="5"><span class="nome">Feijão</span><span class="preco"><small>R$</small> 12<sup>,30</sup></span><span class="info">5 no estoque</span></li>
+        <li data-id="3" data-preco="8.90" data-qtd="4"><span class="nome">Macarrão</span><span class="preco"><small>R$</small> 8<sup>,90</sup></span><span class="info">4 no estoque</span></li>
+        <li data-id="4" data-preco="9.50" data-qtd="2"><span class="nome">Óleo de Soja</span><span class="preco"><small>R$</small> 9<sup>,50</sup></span><span class="info">2 no estoque</span></li>
+        <li data-id="5" data-preco="6.20" data-qtd="6"><span class="nome">Açúcar</span><span class="preco"><small>R$</small> 6<sup>,20</sup></span><span class="info">6 no estoque</span></li>
+        <li data-id="6" data-preco="2.80" data-qtd="3"><span class="nome">Sal</span><span class="preco"><small>R$</small> 2<sup>,80</sup></span><span class="info">3 no estoque</span></li>
+        <li data-id="7" data-preco="15.00" data-qtd="2"><span class="nome">Café</span><span class="preco"><small>R$</small> 15<sup>,00</sup></span><span class="info">2 no estoque</span></li>
+        <li data-id="8" data-preco="5.50" data-qtd="10"><span class="nome">Leite</span><span class="preco"><small>R$</small> 5<sup>,50</sup></span><span class="info">10 no estoque</span></li>
+        <li data-id="9" data-preco="7.80" data-qtd="4"><span class="nome">Pão de Forma</span><span class="preco"><small>R$</small> 7<sup>,80</sup></span><span class="info">4 no estoque</span></li>
+        <li data-id="10" data-preco="22.00" data-qtd="2"><span class="nome">Queijo</span><span class="preco"><small>R$</small> 22<sup>,00</sup></span><span class="info">2 no estoque</span></li>
+        <li data-id="11" data-preco="18.50" data-qtd="3"><span class="nome">Presunto</span><span class="preco"><small>R$</small> 18<sup>,50</sup></span><span class="info">3 no estoque</span></li>
+        <li data-id="12" data-preco="12.00" data-qtd="2"><span class="nome">Manteiga</span><span class="preco"><small>R$</small> 12<sup>,00</sup></span><span class="info">2 no estoque</span></li>
+        <li data-id="13" data-preco="14.00" data-qtd="12"><span class="nome">Ovos</span><span class="preco"><small>R$</small> 14<sup>,00</sup></span><span class="info">12 no estoque</span></li>
+        <li data-id="14" data-preco="6.50" data-qtd="5"><span class="nome">Farinha de Trigo</span><span class="preco"><small>R$</small> 6<sup>,50</sup></span><span class="info">5 no estoque</span></li>
+        <li data-id="15" data-preco="3.20" data-qtd="3"><span class="nome">Fermento</span><span class="preco"><small>R$</small> 3<sup>,20</sup></span><span class="info">3 no estoque</span></li>
+        <li data-id="16" data-preco="4.50" data-qtd="6"><span class="nome">Tomate</span><span class="preco"><small>R$</small> 4<sup>,50</sup></span><span class="info">6 no estoque</span></li>
+        <li data-id="17" data-preco="3.80" data-qtd="8"><span class="nome">Batata</span><span class="preco"><small>R$</small> 3<sup>,80</sup></span><span class="info">8 no estoque</span></li>
+        <li data-id="18" data-preco="3.00" data-qtd="7"><span class="nome">Cebola</span><span class="preco"><small>R$</small> 3<sup>,00</sup></span><span class="info">7 no estoque</span></li>
+        <li data-id="19" data-preco="2.50" data-qtd="5"><span class="nome">Alface</span><span class="preco"><small>R$</small> 2<sup>,50</sup></span><span class="info">5 no estoque</span></li>
+        <li data-id="20" data-preco="3.20" data-qtd="4"><span class="nome">Cenoura</span><span class="preco"><small>R$</small> 3<sup>,20</sup></span><span class="info">4 no estoque</span></li>
+        <li data-id="21" data-preco="6.80" data-qtd="6"><span class="nome">Maçã</span><span class="preco"><small>R$</small> 6<sup>,80</sup></span><span class="info">6 no estoque</span></li>
+        <li data-id="22" data-preco="4.50" data-qtd="7"><span class="nome">Banana</span><span class="preco"><small>R$</small> 4<sup>,50</sup></span><span class="info">7 no estoque</span></li>
+        <li data-id="23" data-preco="5.20" data-qtd="5"><span class="nome">Laranja</span><span class="preco"><small>R$</small> 5<sup>,20</sup></span><span class="info">5 no estoque</span></li>
+        <li data-id="24" data-preco="19.00" data-qtd="2"><span class="nome">Frango</span><span class="preco"><small>R$</small> 19<sup>,00</sup></span><span class="info">2 no estoque</span></li>
+        <li data-id="25" data-preco="35.00" data-qtd="3"><span class="nome">Carne Bovina</span><span class="preco"><small>R$</small> 35<sup>,00</sup></span><span class="info">3 no estoque</span></li>
+        <li data-id="26" data-preco="22.50" data-qtd="4"><span class="nome">Peito de Frango</span><span class="preco"><small>R$</small> 22<sup>,50</sup></span><span class="info">4 no estoque</span></li>
+        <li data-id="27" data-preco="16.00" data-qtd="2"><span class="nome">Linguiça</span><span class="preco"><small>R$</small> 16<sup>,00</sup></span><span class="info">2 no estoque</span></li>
+        <li data-id="28" data-preco="4.50" data-qtd="8"><span class="nome">Iogurte</span><span class="preco"><small>R$</small> 4<sup>,50</sup></span><span class="info">8 no estoque</span></li>
+        <li data-id="29" data-preco="7.20" data-qtd="3"><span class="nome">Suco de Laranja</span><span class="preco"><small>R$</small> 7<sup>,20</sup></span><span class="info">3 no estoque</span></li>
+        <li data-id="30" data-preco="2.50" data-qtd="12"><span class="nome">Água Mineral</span><span class="preco"><small>R$</small> 2<sup>,50</sup></span><span class="info">12 no estoque</span></li>
+      </ul>
+      <p class="origem">Produtos de exemplo do meu <strong>Controle de Estoque</strong>, um sistema de terminal em Python que pesquisa, inclui, altera e exclui produtos, com os dados salvos em arquivo. <a href="https://github.com/kaykycomk/Controle-de-Estoque" target="_blank" rel="noopener">Ver código do estoque</a></p>
+    </div>
+  </section>
+
   <!-- Projeto principal -->
-  <section class="promocao moldura" id="projetos" aria-labelledby="promocao-t">
-    <div class="painel">
+  <section class="promocao" id="projetos" aria-labelledby="promocao-t">
+    <div class="largura">
+      <form class="cupom" id="form" novalidate aria-labelledby="cupom-t">
+        <div class="cupom-dados">
+          <h3 id="cupom-t">Registrar participação</h3>
+          <div class="linha">
+            <label>ECF <input id="ecf" inputmode="numeric" autocomplete="off" maxlength="6" value="004" aria-describedby="canhoto"></label>
+            <label>Cupom <input id="cupom" inputmode="numeric" autocomplete="off" maxlength="9" value="000412" aria-describedby="canhoto"></label>
+          </div>
+          <label>CPF do cliente <input id="cpf" inputmode="numeric" autocomplete="off" maxlength="14" value="390.533.447-05" aria-describedby="canhoto"></label>
+          <button class="botao amarelo" type="submit">Registrar</button>
+        </div>
+        <div class="canhoto" id="canhoto" role="status"><p>Teste com os dados fictícios que já estão aí.</p></div>
+      </form>
+
       <div class="promocao-texto">
         <h2 id="promocao-t">Sistema de Controle de Promoção</h2>
         <p>A promoção de chaveiros Shibata × Powerade era controlada em planilhas, um processo lento e sujeito a erros. Criei do zero o sistema que registra cada participação e barra as repetidas.</p>
@@ -61,19 +123,6 @@
         </table>
         <p class="nota">Demonstração com dados fictícios. Nada do que você digita é enviado ou salvo.</p>
       </div>
-
-      <form class="cupom" id="form" novalidate aria-labelledby="cupom-t">
-        <div class="cupom-dados">
-          <h3 id="cupom-t">Registrar participação</h3>
-          <div class="linha">
-            <label>ECF <input id="ecf" inputmode="numeric" autocomplete="off" maxlength="6" value="004" aria-describedby="canhoto"></label>
-            <label>Cupom <input id="cupom" inputmode="numeric" autocomplete="off" maxlength="9" value="000412" aria-describedby="canhoto"></label>
-          </div>
-          <label>CPF do cliente <input id="cpf" inputmode="numeric" autocomplete="off" maxlength="14" value="390.533.447-05" aria-describedby="canhoto"></label>
-          <button class="botao amarelo" type="submit">Registrar</button>
-        </div>
-        <div class="canhoto" id="canhoto" role="status"><p>Teste com os dados fictícios que já estão aí.</p></div>
-      </form>
     </div>
   </section>
 
@@ -89,7 +138,7 @@
         </ul>
         <p>Feito com React, Vite, Node.js, Express, SQLite e PDFKit. O post sobre o projeto passou de 12 mil impressões no LinkedIn.</p>
         <div class="acoes">
-          <a class="botao claro" href="https://github.com/kaykycomk/Chaveiro-Copa-do-Mundo" target="_blank" rel="noopener">Ver código da promoção</a>
+          <a class="botao azul" href="https://github.com/kaykycomk/Chaveiro-Copa-do-Mundo" target="_blank" rel="noopener">Ver código da promoção</a>
           <a href="https://lnkd.in/dsyM4hiY" target="_blank" rel="noopener">Ler o post</a>
         </div>
       </div>
@@ -107,31 +156,23 @@
     </div>
   </section>
 
-  <!-- Outros projetos -->
-  <section class="outros" aria-labelledby="outros-t">
+  <!-- Web -->
+  <section class="web" aria-labelledby="web-t">
     <div class="largura">
-      <h2 id="outros-t">Outros projetos</h2>
-      <ul>
-        <li>
-          <h3>Controle de Estoque</h3>
-          <p>Sistema de terminal que pesquisa, lista, inclui, altera e exclui produtos, com os dados salvos em arquivo.</p>
-          <p class="feito-com">Python</p>
-          <p class="links"><a href="https://github.com/kaykycomk/Controle-de-Estoque" target="_blank" rel="noopener">Ver código do estoque</a></p>
-        </li>
-        <li>
-          <h3>Tecboard: Landing Page</h3>
-          <p>Página construída a partir de um protótipo no Figma, com layout responsivo. Feita no curso de HTML e CSS da Alura.</p>
-          <p class="feito-com">HTML, CSS e Figma</p>
-          <p class="links"><a href="https://github.com/kaykycomk/Landing-Page-Alura-" target="_blank" rel="noopener">Ver código da Tecboard</a> <a href="https://lnkd.in/dUbGQeiW" target="_blank" rel="noopener">Abrir a Tecboard</a></p>
-        </li>
-        <li>
-          <h3>Calculadora JavaScript</h3>
-          <p>Calculadora web com interface própria e lógica das operações escrita em JavaScript puro.</p>
-          <p class="feito-com">JavaScript, HTML e CSS</p>
-          <p class="links"><a href="https://github.com/kaykycomk/Calculadora_JavaScript" target="_blank" rel="noopener">Ver código da calculadora</a></p>
-        </li>
-      </ul>
-      <p class="proximos">Estou preparando análises com SQL, pipelines em Python e dashboards. Eles vão aparecer aqui assim que forem publicados. <a href="https://github.com/kaykycomk" target="_blank" rel="noopener">Acompanhar no GitHub</a></p>
+      <h2 id="web-t">Também construo a interface</h2>
+      <article>
+        <img src="assets/tecboard.webp" width="1600" height="1000" loading="lazy" alt="Página inicial da Tecboard, com fundo escuro, título em roxo e dois celulares">
+        <h3>Tecboard: Landing Page</h3>
+        <p>Construída a partir de um protótipo no Figma, com HTML semântico e layout responsivo. Feita no curso de HTML e CSS da Alura.</p>
+        <p class="links"><a href="https://github.com/kaykycomk/Landing-Page-Alura-" target="_blank" rel="noopener">Ver código da Tecboard</a> <a href="https://lnkd.in/dUbGQeiW" target="_blank" rel="noopener">Abrir a Tecboard</a></p>
+      </article>
+      <article>
+        <img src="assets/calculadora.webp" width="640" height="1049" loading="lazy" alt="Calculadora web com teclas escuras e operadores em roxo">
+        <h3>Calculadora JavaScript</h3>
+        <p>Interface própria e lógica das operações escrita em JavaScript puro.</p>
+        <p class="links"><a href="https://github.com/kaykycomk/Calculadora_JavaScript" target="_blank" rel="noopener">Ver código da calculadora</a></p>
+      </article>
+      <p class="proximos"><strong>Próximos projetos:</strong> análises com SQL, pipelines em Python e dashboards. Eles vão aparecer aqui assim que forem publicados. <a href="https://github.com/kaykycomk" target="_blank" rel="noopener">Acompanhar no GitHub</a></p>
     </div>
   </section>
 
@@ -165,18 +206,18 @@
   </section>
 
   <!-- Contato -->
-  <section class="contato moldura" id="contato" aria-labelledby="contato-t">
-    <div class="painel">
+  <section class="contato" id="contato" aria-labelledby="contato-t">
+    <div class="largura">
       <h2 id="contato-t">Vamos conversar?</h2>
       <p>Estou aberto a vagas, estágios e trocas sobre dados. Moro em Poá, São Paulo.</p>
       <div class="acoes">
-        <a class="botao claro" href="https://www.linkedin.com/in/kaykycomk/" target="_blank" rel="noopener">Falar no LinkedIn</a>
+        <a class="botao azul" href="https://www.linkedin.com/in/kaykycomk/" target="_blank" rel="noopener">Falar no LinkedIn</a>
         <a class="botao contorno" href="https://github.com/kaykycomk" target="_blank" rel="noopener">Ver GitHub</a>
       </div>
+      <footer>© <span id="ano">2026</span> Kayky Rodrigues</footer>
     </div>
   </section>
 </main>
-<footer>© <span id="ano">2026</span> Kayky Rodrigues</footer>
 <script src="script.js"></script>
 </body>
 </html>
