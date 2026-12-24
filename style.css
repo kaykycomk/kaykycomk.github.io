@@ -62,8 +62,8 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .marca { font-size: 1.2rem; font-weight: 700; }
 .abertura-texto { align-self: center; z-index: 1; padding-block: 2rem 4.5rem; }
 .abertura-texto p { max-width: 42ch; margin-block: 1.6rem 2rem; color: var(--ardosia-texto); font-size: clamp(1.125rem, 1.4vw, 1.3rem); line-height: 1.5; }
-/* 240 px: a foto tem 460 px e fica nítida também em telas de alta resolução */
-.abertura > img { align-self: center; justify-self: center; width: 240px; height: 240px; margin-bottom: 2.5rem; object-fit: cover; border: 4px solid rgb(255 255 255 / .2); border-radius: 50%; }
+/* A foto tem 460 px: acima de 340 px ela começa a perder nitidez */
+.abertura > img { align-self: center; justify-self: center; width: 340px; height: 340px; margin-bottom: 2.5rem; object-fit: cover; border: 4px solid rgb(255 255 255 / .2); border-radius: 50%; }
 
 /* Gôndola */
 .gondola { background: var(--nevoa); }
@@ -181,7 +181,7 @@ footer { margin-top: clamp(3.5rem, 8vw, 7rem); color: var(--ardosia-texto); font
   .abertura { grid-template: auto auto auto / minmax(0, 1fr); min-height: 0; }
   nav ul { gap: 0 1.1rem; }
   .abertura-texto { padding-block: 1.5rem 0; }
-  .abertura > img { justify-self: start; width: 200px; height: 200px; margin-block: 2.25rem 3rem; }
+  .abertura > img { justify-self: start; width: 260px; height: 260px; margin-block: 2.25rem 3rem; }
   .resposta, .promocao .largura, .bastidores .largura, .outros li, .trajetoria .largura, dl { grid-template-columns: minmax(0, 1fr); }
   .promocao-texto { display: contents; }
   .promocao h2 { order: -2; }
