@@ -54,7 +54,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .azul:hover { background: var(--destaque-escuro); }
 
 /* Abertura */
-.abertura { position: relative; overflow: hidden; display: grid; grid-template: auto 1fr / minmax(0, 1.25fr) minmax(0, 1fr); min-height: min(90svh, 840px); padding-inline: max(var(--lado), calc((100vw - 1400px) / 2 + var(--lado))); background: var(--ardosia); color: #fff; }
+.abertura { position: relative; overflow: hidden; display: grid; grid-template: auto 1fr / minmax(0, 1.25fr) minmax(0, 1fr); min-height: min(80svh, 700px); padding-inline: max(var(--lado), calc((100vw - 1400px) / 2 + var(--lado))); background: var(--ardosia); color: #fff; }
 nav { grid-column: 1 / -1; z-index: 1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 2rem; padding-block: 1.1rem; }
 nav ul { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
 nav a { display: inline-block; padding-block: .65rem; font-weight: 500; text-decoration: none; }
@@ -62,7 +62,8 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .marca { font-size: 1.2rem; font-weight: 700; }
 .abertura-texto { align-self: center; z-index: 1; padding-block: 2rem 4.5rem; }
 .abertura-texto p { max-width: 42ch; margin-block: 1.6rem 2rem; color: var(--ardosia-texto); font-size: clamp(1.125rem, 1.4vw, 1.3rem); line-height: 1.5; }
-.abertura > img { align-self: end; justify-self: end; width: min(100%, 600px); }
+/* 240 px: a foto tem 460 px e fica nítida também em telas de alta resolução */
+.abertura > img { align-self: center; justify-self: center; width: 240px; height: 240px; margin-bottom: 2.5rem; object-fit: cover; border: 4px solid rgb(255 255 255 / .2); border-radius: 50%; }
 
 /* Gôndola */
 .gondola { background: var(--nevoa); }
@@ -180,7 +181,7 @@ footer { margin-top: clamp(3.5rem, 8vw, 7rem); color: var(--ardosia-texto); font
   .abertura { grid-template: auto auto auto / minmax(0, 1fr); min-height: 0; }
   nav ul { gap: 0 1.1rem; }
   .abertura-texto { padding-block: 1.5rem 0; }
-  .abertura > img { align-self: end; justify-self: end; width: min(100%, 600px); }
+  .abertura > img { justify-self: start; width: 200px; height: 200px; margin-block: 2.25rem 3rem; }
   .resposta, .promocao .largura, .bastidores .largura, .outros li, .trajetoria .largura, dl { grid-template-columns: minmax(0, 1fr); }
   .promocao-texto { display: contents; }
   .promocao h2 { order: -2; }
