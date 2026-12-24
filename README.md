@@ -1,7 +1,9 @@
-# Portfolio · Kayky Rodrigues
+# Portfólio · Kayky Rodrigues
 
-Portfolio pessoal de Análise e Engenharia de Dados.
+Portfólio pessoal de Análise e Engenharia de Dados.
 
 Site: https://kaykycomk.github.io
 
-Para trocar a foto, adicione um arquivo `foto.jpg` na raiz do repositório.
+HTML, CSS e JavaScript puros, sem etapa de build. Para trocar a foto, substitua o arquivo `foto.jpg` na raiz do repositório.
+
+A fonte Public Sans está em `assets/`, sob a licença `public-sans-OFL.txt`.

@@ -3,737 +3,228 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kayky Rodrigues · Dados</title>
-<meta name="description" content="Portfolio de Kayky Rodrigues, Analista de Dados focado em Análise e Engenharia de Dados.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-/* =========================================================
-   EDITE AQUI: todos os textos marcados com "Seu Nome",
-   "[...]" e os links de contato mais abaixo no HTML.
-   ========================================================= */
-:root {
-  --bg: #09090B;
-  --surface: #111113;
-  --surface-2: #141417;
-  --muted: #18181B;
-  --border: #232326;
-  --border-strong: #2E2E33;
-  --fg: #FAFAFA;
-  --fg-2: #D4D4D8;
-  --fg-3: #A1A1AA;
-  --accent: #7FA2F0;
-  --accent-soft: rgba(255,255,255,.05);
-  --accent-2: #A1A1AA;
-  --on-accent: #09090B;
-  --panel: #1E3A8A;
-  --on-panel: #FFFFFF;
-  --radius: 14px;
-  --max: 1120px;
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
-  --ease: cubic-bezier(.2, .8, .2, 1);
-}
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-body::before {
-  content: "";
-  position: fixed; inset: 0;
-  background-image:
-    linear-gradient(rgba(161,161,170,.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(161,161,170,.025) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
-  pointer-events: none;
-  z-index: 0;
-}
-a { color: inherit; }
-img, svg { display: block; }
-.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 16px; position: relative; z-index: 1; }
-@media (min-width: 768px) { .wrap { padding: 0 32px; } }
-.mono { font-family: var(--font-mono); }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-.skip { position: absolute; left: 16px; top: -48px; background: var(--accent); color: var(--on-accent); padding: 10px 14px; border-radius: 8px; z-index: 100; font-weight: 600; text-decoration: none; }
-.skip:focus { top: 12px; }
-
-/* ---------- Nav ---------- */
-header.nav {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(9,9,11, .72);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid transparent;
-  transition: border-color .2s var(--ease);
-}
-header.nav.scrolled { border-bottom-color: var(--border); }
-header.nav .wrap { max-width: none; padding: 0 20px; }
-@media (min-width: 768px) { header.nav .wrap { padding: 0 40px; } }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.brand { font-family: var(--font-mono); font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 15px; }
-.brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-.nav-links { display: none; gap: 4px; list-style: none; margin: 0; padding: 0; }
-.nav-links a { text-decoration: none; color: var(--fg-3); font-size: 14px; padding: 10px 12px; border-radius: 8px; transition: color .15s, background .15s; }
-.nav-links a:hover { color: var(--fg); background: var(--muted); }
-.nav-links a .n { font-family: var(--font-mono); color: var(--accent); font-size: 12px; margin-right: 4px; }
-@media (min-width: 820px) { .nav-links { display: flex; } }
-
-/* ---------- Buttons ---------- */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 44px; padding: 0 20px; border-radius: 10px;
-  font: 500 15px var(--font-sans); text-decoration: none; cursor: pointer;
-  border: 1px solid transparent;
-  transition: transform .15s var(--ease), background .2s, border-color .2s, box-shadow .2s;
-}
-.btn svg { width: 18px; height: 18px; }
-.btn-primary { background: var(--fg); color: var(--bg); font-weight: 600; }
-.btn-primary:hover { background: #E4E4E7; transform: translateY(-1px); }
-.btn-ghost { border-color: var(--border-strong); color: var(--fg); background: transparent; }
-.btn-ghost:hover { background: var(--muted); border-color: var(--fg-3); }
-.btn-sm { min-height: 40px; padding: 0 14px; font-size: 14px; }
-
-/* ---------- Hero ---------- */
-.hero { padding: 8px 8px 0; position: relative; z-index: 1; }
-.hero-grid {
-  display: grid; gap: 40px; align-items: center;
-  background: var(--panel); color: var(--on-panel);
-  border-radius: 22px; padding: 56px 20px 24px;
-  max-width: none; margin: 0;
-}
-@media (min-width: 768px) { .hero-grid { padding: 88px 48px 48px; } }
-@media (min-width: 1100px) { .hero-grid { grid-template-columns: 1.15fr .85fr; padding: 112px 64px 64px; gap: 56px; } }
-.hero :focus-visible { outline-color: var(--on-panel); }
-.hero .status { color: var(--on-panel); border-color: rgba(255,255,255,.25); }
-.hero .status .pulse { background: var(--on-panel); }
-.hero .lead { color: rgba(255,255,255,.78); }
-.hero .hero-meta, .hero .hero-meta svg { color: rgba(255,255,255,.7); }
-.hero .btn-primary { background: var(--on-panel); color: var(--panel); }
-.hero .btn-primary:hover { background: #DBE4F7; }
-.hero .btn-ghost { color: var(--on-panel); border-color: rgba(255,255,255,.3); }
-.hero .btn-ghost:hover { background: rgba(255,255,255,.07); border-color: var(--on-panel); }
-.status {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--font-mono); font-size: 13px; color: var(--fg-2);
-  background: transparent; border: 1px solid var(--border-strong);
-  padding: 6px 12px; border-radius: 999px;
-}
-.status .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-@keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(163,217,177,.6)} 70%{box-shadow:0 0 0 8px rgba(163,217,177,0)} 100%{box-shadow:0 0 0 0 rgba(163,217,177,0)} }
-h1 { font-size: clamp(2.6rem, 7.2vw, 5.6rem); line-height: .95; letter-spacing: -.05em; margin: 24px 0 20px; font-weight: 800; }
-h1 .grad { color: inherit; }
-.lead { font-size: clamp(1.05rem, 2vw, 1.2rem); color: var(--fg-2); max-width: 34em; margin: 0 0 28px; }
-.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
-.hero-meta { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 36px; color: var(--fg-3); font-size: 14px; }
-.hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
-.hero-meta svg { width: 16px; height: 16px; color: var(--fg-3); }
-
-/* Foto */
-.photo { margin: 0 0 20px; position: relative; width: 100%; max-width: 260px; justify-self: center; aspect-ratio: 1 / 1; }
-@media (min-width: 768px) { .photo { max-width: 320px; } }
-.photo img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; background: rgba(255,255,255,.08); border: 4px solid rgba(255,255,255,.2); }
-.photo-empty { display: none; position: absolute; inset: 0; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: rgba(255,255,255,.7); font-size: 13px; text-align: center; padding: 32px; border: 2px dashed rgba(255,255,255,.25); border-radius: 50%; }
-.photo-empty svg { width: 56px; height: 56px; opacity: .6; }
-.photo.empty .photo-empty { display: flex; }
-.photo-tag { position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--fg); background: rgba(9,9,11,.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.12); padding: 8px 12px; border-radius: 999px; }
-.photo-tag .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-
-/* Pipeline card */
-.pipeline {
-  background: linear-gradient(180deg, var(--surface-2), var(--surface));
-  border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
-  box-shadow: 0 30px 80px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.02) inset;
-}
-.pipeline-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--fg-3); }
-.pipeline-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong); display: inline-block; }
-.pipeline-bar .title { margin-left: 8px; }
-.pipeline-bar .ok { margin-left: auto; color: var(--accent); }
-.pipeline-body { padding: 20px; }
-.flow { width: 100%; height: auto; }
-.flow .node rect { fill: var(--muted); stroke: var(--border-strong); }
-.flow .node text { fill: var(--fg-2); font-family: var(--font-mono); font-size: 11px; }
-.flow .node .ico { stroke: var(--accent); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.flow .wire { stroke: var(--border-strong); stroke-width: 1.5; fill: none; stroke-dasharray: 4 4; }
-.flow .packet { fill: var(--accent); }
-.query {
-  margin-top: 16px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
-  padding: 14px 16px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7; color: var(--fg-2);
-  overflow-x: auto; white-space: pre;
-}
-.k { color: #FAFAFA; } .f { color: var(--accent-2); } .s { color: #E4C9A0; } .c { color: #71717A; } .nn { color: var(--accent); }
-.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
-.kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
-.kpi b { display: block; font-family: var(--font-mono); font-size: 18px; font-weight: 600; color: var(--fg); }
-.kpi small { color: var(--fg-3); font-size: 12px; }
-
-/* ---------- Sections ---------- */
-section.block { padding: 72px 0; border-top: 1px solid var(--border); }
-@media (min-width: 960px) { section.block { padding: 104px 0; } }
-.eyebrow { font-family: var(--font-mono); color: var(--fg-3); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
-.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
-h2 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.045em; line-height: 1; margin: 0 0 20px; font-weight: 800; }
-.section-lead { color: var(--fg-3); max-width: 40em; margin: 0 0 40px; }
-
-/* About */
-.about-grid { display: grid; gap: 40px; }
-@media (min-width: 900px) { .about-grid { grid-template-columns: 1.3fr 1fr; gap: 64px; } }
-.about-text p { color: var(--fg-2); margin: 0 0 16px; }
-.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
-.fact { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
-.fact b { font-family: var(--font-mono); font-size: 28px; font-weight: 600; display: block; color: var(--fg); }
-.fact span { color: var(--fg-3); font-size: 14px; }
-
-/* Skills */
-.skills { display: grid; gap: 16px; }
-@media (min-width: 640px) { .skills { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1000px) { .skills { grid-template-columns: repeat(3, 1fr); } }
-.skill {
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px;
-  transition: border-color .2s var(--ease), transform .2s var(--ease);
-}
-.skill:hover { border-color: var(--border-strong); transform: translateY(-2px); }
-.skill-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-.skill-ico { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--fg-2); flex-shrink: 0; }
-.skill-ico svg { width: 20px; height: 20px; }
-.skill h3 { margin: 0; font-size: 17px; }
-.skill p { color: var(--fg-3); font-size: 14.5px; margin: 0 0 16px; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.tags li { font-family: var(--font-mono); font-size: 12px; color: var(--fg-2); background: var(--muted); border: 1px solid var(--border); padding: 4px 9px; border-radius: 6px; white-space: nowrap; }
-
-/* Projects */
-.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
-.filter {
-  min-height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer;
-  background: transparent; color: var(--fg-3); border: 1px solid var(--border-strong);
-  font: 500 14px var(--font-sans); transition: all .15s var(--ease);
-}
-.filter:hover { color: var(--fg); border-color: var(--fg-3); }
-.filter[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-/* Cards empilhando: cada projeto gruda no topo e o próximo desliza por cima */
-.projects { display: flex; flex-direction: column; gap: 20px; }
-.project {
-  display: flex; flex-direction: column;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden;
-}
-.project[hidden] { display: none; }
-@media (min-width: 860px) {
-  .projects { gap: 32px; }
-  .project {
-    position: sticky; top: calc(84px + var(--i, 0) * 18px);
-    display: grid; grid-template-columns: 1fr 1.1fr;
-    min-height: min(540px, calc(100vh - 140px));
-    box-shadow: 0 -24px 48px -24px rgba(0,0,0,.9);
-  }
-  .project:nth-child(even) { background: var(--surface-2); }
-}
-.thumb { padding: 12px 12px 0; position: relative; }
-@media (min-width: 860px) { .thumb { order: 2; padding: 16px 16px 16px 0; } }
-.thumb svg { width: 100%; height: 100%; aspect-ratio: 16 / 9; background: var(--surface-2); border-radius: 14px; border: 1px solid var(--border); }
-.thumb .badge { position: absolute; top: 26px; left: 26px; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--fg-2); background: rgba(9,9,11,.85); border: 1px solid var(--border); padding: 4px 8px; border-radius: 6px; }
-@media (min-width: 860px) { .thumb .badge { left: 14px; top: 30px; } }
-.project-body { padding: 24px 20px 24px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
-@media (min-width: 860px) { .project-body { padding: 40px; justify-content: center; } }
-.p-num { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; color: var(--fg-3); }
-.p-num b { color: var(--accent); font-weight: 500; }
-.project.soon { background: var(--bg); border-style: dashed; border-color: var(--border-strong); }
-.project.soon h3 { color: var(--fg-2); }
-.project h3 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.05; letter-spacing: -.035em; font-weight: 800; }
-.project p { margin: 0; color: var(--fg-3); font-size: 15px; max-width: 36em; }
-.impact { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--fg-2); }
-.impact svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
-.impact b { color: var(--accent); font-family: var(--font-mono); font-weight: 600; }
-.project-links { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; flex-wrap: wrap; }
-
-/* Experience */
-.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
-.timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 1px; background: var(--border-strong); }
-.tl-item { position: relative; padding: 0 0 40px 36px; }
-.tl-item:last-child { padding-bottom: 0; }
-.tl-item::before { content: ""; position: absolute; left: 0; top: 6px; width: 15px; height: 15px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
-.tl-item.past::before { border-color: var(--border-strong); }
-.tl-when { font-family: var(--font-mono); font-size: 13px; color: var(--fg-3); }
-.tl-item h3 { margin: 4px 0 2px; font-size: 18px; }
-.tl-org { color: var(--accent-2); font-size: 15px; margin-bottom: 10px; }
-.tl-item ul { margin: 0 0 12px; padding-left: 18px; color: var(--fg-2); font-size: 15px; }
-.tl-item li { margin-bottom: 4px; }
-.sub-h { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 800; letter-spacing: -.035em; margin: 64px 0 28px; }
-
-/* Contact */
-.contact-card {
-  background: var(--panel); color: var(--on-panel);
-  border-radius: 22px; padding: 48px 20px; text-align: center;
-}
-@media (min-width: 768px) { .contact-card { padding: 96px 48px; } }
-.contact-card h2 { margin-bottom: 16px; font-size: clamp(2.4rem, 7vw, 5rem); }
-.contact-card .eyebrow { justify-content: center; color: rgba(255,255,255,.7); }
-.contact-card .eyebrow::before { background: var(--on-panel); }
-.contact-card .section-lead { margin: 0 auto 28px; color: rgba(255,255,255,.75); }
-.contact-card :focus-visible { outline-color: var(--on-panel); }
-.contact-card .btn-primary { background: var(--on-panel); color: var(--panel); }
-.contact-card .btn-primary:hover { background: #DBE4F7; }
-.contact-card .btn-ghost { color: var(--on-panel); border-color: rgba(255,255,255,.3); }
-.contact-card .btn-ghost:hover { background: rgba(255,255,255,.07); border-color: var(--on-panel); }
-.contact-card .icon-btn { color: var(--on-panel); border-color: rgba(255,255,255,.3); }
-.contact-card .icon-btn:hover { background: rgba(255,255,255,.07); border-color: var(--on-panel); color: var(--on-panel); }
-.contact-card .copy-hint { color: var(--on-panel); }
-.socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-.icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--border-strong); color: var(--fg-2); transition: all .15s var(--ease); }
-.icon-btn:hover { color: var(--fg); border-color: var(--fg-3); background: var(--muted); }
-.icon-btn svg { width: 20px; height: 20px; }
-.copy-hint { min-height: 22px; margin-top: 12px; font-size: 14px; color: var(--accent); font-family: var(--font-mono); }
-
-footer { padding: 32px 0 48px; color: var(--fg-3); font-size: 14px; }
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--border); padding-top: 24px; }
-
-/* Reveal */
-.reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
-.reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .flow .packet, .status .pulse { animation: none !important; }
-  .flow .packet animateMotion { display: none; }
-  * { transition-duration: 0ms !important; }
-}
-</style>
+<title>Kayky Rodrigues · Analista de Dados</title>
+<meta name="description" content="Portfólio de Kayky Rodrigues, Analista de Dados focado em Análise e Engenharia de Dados.">
+<meta name="theme-color" content="#033c94">
+<meta property="og:title" content="Kayky Rodrigues · Analista de Dados">
+<meta property="og:description" content="Projetos, ferramentas e trajetória em Análise e Engenharia de Dados.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaykycomk.github.io/">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="preload" href="assets/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
-    <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></symbol>
-    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></symbol>
-    <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></symbol>
-    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H8a6 6 0 1 1 5.7-7.9A4.5 4.5 0 1 1 17.5 19z"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14l-3-3"/></symbol>
-    <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
-    <symbol id="i-gh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.1-1.3-.3-2.5-1-3.5.3-1.1.3-2.4 0-3.5 0 0-1 0-3 1.5a10.3 10.3 0 0 0-5.4 0C7.6 2 6.6 2 6.6 2c-.3 1.1-.3 2.4 0 3.5A5.4 5.4 0 0 0 5.5 9c0 3.5 3 5.5 6 5.5-.4.5-.7 1-.8 1.6-.2.6-.2 1.3-.2 1.9v4"/><path d="M9 18c-4.5 2-5-2-7-2"/></symbol>
-    <symbol id="i-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-    <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
-    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></symbol>
-  </defs>
-</svg>
-
-<header class="nav" id="nav">
-  <div class="wrap nav-inner">
-    <nav aria-label="Principal">
-      <ul class="nav-links">
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#stack">Stack</a></li>
-        <li><a href="#projetos">Projetos</a></li>
-        <li><a href="#experiencia">Experiência</a></li>
-      </ul>
-    </nav>
-    <a class="btn btn-primary btn-sm" href="#contato">Contato</a>
+<header class="hero" id="topo">
+  <nav class="nav" aria-label="Principal">
+    <a class="home" href="#topo">Kayky Rodrigues</a>
+    <ul>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#trajetoria">Trajetória</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+  <div class="hero-text">
+    <h1>Olá, eu sou Kayky. Transformo dados em decisões.</h1>
+    <p>Analista de Dados na Inteligência de Dados do Shibata Supermercados. Trabalho com SQL, Looker e automação.</p>
+    <div class="actions">
+      <a class="btn btn-light" href="#projetos">Ver projetos</a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/kaykycomk/" target="_blank" rel="noopener">Falar no LinkedIn</a>
+    </div>
   </div>
+  <!-- Para trocar a foto, substitua o arquivo foto.jpg -->
+  <img class="hero-photo" src="foto.jpg" width="460" height="460" alt="Kayky Rodrigues de perfil, com terno azul e gravata, em frente a uma parede azul" fetchpriority="high">
 </header>
 
 <main id="conteudo">
-  <!-- ================= HERO ================= -->
-  <section class="hero" id="topo">
-    <div class="wrap hero-grid">
+
+  <!-- Projeto principal -->
+  <section class="wrap promo" id="projetos" aria-labelledby="promo-t">
+    <div class="intro">
+      <h2 id="promo-t">Sistema de Controle de Promoção</h2>
+      <p>A promoção de chaveiros Shibata × Powerade era controlada em planilhas, um processo lento e sujeito a erros. Criei do zero uma aplicação que registra cada participação e barra as repetidas.</p>
+    </div>
+
+    <div class="demo">
+      <form id="form" novalidate>
+        <h3>Registre uma participação</h3>
+        <div class="row">
+          <label>ECF <input id="ecf" inputmode="numeric" autocomplete="off" maxlength="6" value="004"></label>
+          <label>Cupom <input id="cupom" inputmode="numeric" autocomplete="off" maxlength="10" value="000412"></label>
+        </div>
+        <label>CPF do cliente <input id="cpf" inputmode="numeric" autocomplete="off" maxlength="14" value="390.533.447-05" aria-describedby="msg"></label>
+        <button class="btn btn-blue" type="submit">Registrar</button>
+        <p class="msg" id="msg" role="status"></p>
+        <fieldset>
+          <legend>Ou teste um erro</legend>
+          <button type="button" data-caso="invalido">CPF inválido</button>
+          <button type="button" data-caso="cpf">CPF repetido</button>
+          <button type="button" data-caso="cupom">Cupom repetido</button>
+        </fieldset>
+      </form>
+      <div class="records">
+        <h3><span id="total">3</span> registros</h3>
+        <table>
+          <thead><tr><th scope="col">ECF</th><th scope="col">Cupom</th><th scope="col">CPF</th></tr></thead>
+          <tbody id="lista"></tbody>
+        </table>
+      </div>
+      <p class="note">Demonstração com dados fictícios. Nada do que você digita é enviado ou salvo.</p>
+    </div>
+  </section>
+
+  <!-- Validação -->
+  <section class="check" aria-labelledby="cpf-t">
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="cpf-t">Como o sistema confere um CPF</h2>
+        <p>Os dois últimos números de um CPF são calculados a partir dos outros nove. Se a conta não bate, o registro nem chega ao banco.</p>
+      </div>
+      <label class="check-input">CPF para conferir <input id="cpf2" inputmode="numeric" autocomplete="off" maxlength="14" value="111.444.777-35"></label>
+      <div id="conta"></div>
+      <p class="verdict" id="veredito" role="status"></p>
+    </div>
+  </section>
+
+  <!-- Relatório -->
+  <section class="wrap report" aria-labelledby="rel-t">
+    <figure>
+      <img src="assets/relatorio.webp" width="910" height="430" loading="lazy" alt="Relatório em PDF gerado pelo sistema, com o total de três registros e uma tabela de ECF, cupom, CPF e data">
+      <figcaption>Relatório gerado pelo sistema, com dados fictícios.</figcaption>
+    </figure>
+    <div>
+      <h2 id="rel-t">Do registro ao relatório em PDF</h2>
+      <p>Os registros aparecem em tempo real e saem em um PDF pronto. O post sobre o projeto passou de 12 mil impressões no LinkedIn.</p>
+      <p class="tech">React, Vite, Node.js, Express, SQLite e PDFKit</p>
+      <div class="actions">
+        <a class="btn btn-blue" href="https://github.com/kaykycomk/Chaveiro-Copa-do-Mundo" target="_blank" rel="noopener">Ver código da promoção</a>
+        <a class="link" href="https://lnkd.in/dsyM4hiY" target="_blank" rel="noopener">Ler o post</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Estoque -->
+  <section class="stock" aria-labelledby="est-t">
+    <div class="wrap">
       <div>
-        <h1>Olá, eu sou <span class="grad">Kayky</span>.<br>Transformo dados em decisões.</h1>
-        <p class="lead">Analista de Dados focado em Análise e Engenharia de Dados. Na Inteligência de Dados do Shibata Supermercados, uso SQL, Looker e automação para transformar dados em decisões.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#projetos">Ver projetos <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-ghost" href="#" aria-label="Baixar currículo em PDF"><svg aria-hidden="true"><use href="#i-file"/></svg>Currículo</a>
-        </div>
-        <div class="hero-meta">
-          <span><svg aria-hidden="true"><use href="#i-pin"/></svg>Poá, São Paulo</span>
-          <span><svg aria-hidden="true"><use href="#i-db"/></svg>SQL · Python · Looker</span>
-        </div>
+        <h2 id="est-t">Controle de Estoque</h2>
+        <p>Aplicação em Python para gerenciar produtos por um menu no terminal. Pesquisa, lista, inclui, altera e exclui, com os dados salvos em arquivo.</p>
+        <a class="btn btn-light" href="https://github.com/kaykycomk/Controle-de-Estoque" target="_blank" rel="noopener">Ver código do estoque</a>
       </div>
+      <pre tabindex="0" role="region" aria-label="Lista de produtos exibida no terminal"><span class="y">[1]</span> Pesquisa por Produto
+<span class="y">[2]</span> Listar Todos
+<span class="y">[3]</span> Incluir Novo Produto
+<span class="y">[4]</span> Alterar Produto
+<span class="y">[5]</span> Excluir Produto
 
-      <figure class="photo reveal">
-        <!-- SUA FOTO: salve a imagem como "foto.jpg" na mesma pasta do index.html.
-             Enquanto ela não existir, aparece a foto do seu GitHub. -->
-        <img src="foto.jpg" alt="Foto de Kayky Rodrigues" width="800" height="1000" loading="eager"
-             onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://avatars.githubusercontent.com/u/228824570?v=4';}else{this.parentElement.classList.add('empty');this.remove();}">
-        <div class="photo-empty" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-          <span>Coloque sua foto como <b>foto.jpg</b></span>
-        </div>
-        <figcaption class="photo-tag"><span class="dot" aria-hidden="true"></span>Análise &amp; Engenharia de Dados</figcaption>
-      </figure>
+Digite a opção desejada: 2
+
+╭──────┬──────────────┬──────────┬────────────╮
+│   ID │ Nome         │ Preço    │ Quantidade │
+├──────┼──────────────┼──────────┼────────────┤
+│    1 │ Arroz        │ R$ 25,50 │          3 │
+├──────┼──────────────┼──────────┼────────────┤
+│    2 │ Feijão       │ R$ 12,30 │          5 │
+├──────┼──────────────┼──────────┼────────────┤
+│    3 │ Macarrão     │ R$ 8,90  │          4 │
+├──────┼──────────────┼──────────┼────────────┤
+│    4 │ Óleo de Soja │ R$ 9,50  │          2 │
+╰──────┴──────────────┴──────────┴────────────╯</pre>
     </div>
   </section>
 
-  <!-- ================= SOBRE ================= -->
-  <section class="block" id="sobre" aria-labelledby="sobre-t">
-    <div class="wrap about-grid">
-      <div class="about-text reveal">
-        <p class="eyebrow">sobre</p>
-        <h2 id="sobre-t">Do dado bruto ao insight</h2>
-        <p>Trabalho na área de <strong>Inteligência de Dados do Shibata Supermercados</strong>, usando SQL, Looker e automação de processos para transformar dados em informação útil para a tomada de decisão.</p>
-        <p>Curso Análise e Desenvolvimento de Sistemas na UMC, com estudos direcionados para Análise e Engenharia de Dados.</p>
-        <p>Gosto de construir soluções de ponta a ponta, da modelagem do banco de dados à entrega da informação, como o sistema que desenvolvi para substituir planilhas no controle de uma promoção no trabalho.</p>
-      </div>
-      <div class="facts reveal">
-        <div class="fact"><b>3+ anos</b><span>no Shibata Supermercados</span></div>
-        <div class="fact"><b>ADS</b><span>cursando na UMC</span></div>
-        <div class="fact"><b>12 mil+</b><span>impressões no projeto principal</span></div>
-        <div class="fact"><b>SQL</b><span>MySQL e SQLite</span></div>
-      </div>
-    </div>
+  <!-- Web -->
+  <section class="wrap web" aria-labelledby="web-t">
+    <h2 id="web-t">Projetos web</h2>
+    <article class="tec">
+      <img src="assets/tecboard.webp" width="1600" height="1000" loading="lazy" alt="Página inicial da Tecboard, com fundo escuro, título em roxo e dois celulares">
+      <h3>Tecboard: Landing Page</h3>
+      <p>Construída a partir de um protótipo no Figma, com HTML semântico e layout responsivo. Feita no curso de HTML e CSS da Alura.</p>
+      <a class="link" href="https://github.com/kaykycomk/Landing-Page-Alura-" target="_blank" rel="noopener">Ver código da Tecboard</a>
+      <a class="link" href="https://lnkd.in/dUbGQeiW" target="_blank" rel="noopener">Abrir a Tecboard</a>
+    </article>
+    <article class="calc">
+      <img src="assets/calculadora.webp" width="640" height="1040" loading="lazy" alt="Calculadora web com teclas escuras e operadores em roxo">
+      <h3>Calculadora JavaScript</h3>
+      <p>Interface própria e lógica das operações escrita em JavaScript puro.</p>
+      <a class="link" href="https://github.com/kaykycomk/Calculadora_JavaScript" target="_blank" rel="noopener">Ver código da calculadora</a>
+    </article>
   </section>
 
-  <!-- ================= STACK ================= -->
-  <section class="block" id="stack" aria-labelledby="stack-t">
+  <!-- Próximos -->
+  <section class="wrap next" aria-labelledby="prox-t">
+    <h2 id="prox-t">Novos projetos de dados</h2>
+    <p>Estou preparando análises com SQL, pipelines em Python e dashboards. Eles vão aparecer aqui assim que forem publicados. <a class="link" href="https://github.com/kaykycomk" target="_blank" rel="noopener">Acompanhar no GitHub</a></p>
+  </section>
+
+  <!-- Ferramentas -->
+  <section class="tools" id="stack" aria-labelledby="stack-t">
     <div class="wrap">
-      <p class="eyebrow">stack</p>
       <h2 id="stack-t">Ferramentas do dia a dia</h2>
-      <p class="section-lead">As tecnologias que uso nos meus projetos e estudos.</p>
-      <div class="skills">
-        <article class="skill reveal">
-          <div class="skill-head"><span class="skill-ico"><svg aria-hidden="true"><use href="#i-code"/></svg></span><h3>Linguagens</h3></div>
-          <p>Base para análise, automação e desenvolvimento.</p>
-          <ul class="tags"><li>Python</li><li>SQL</li><li>JavaScript</li></ul>
-        </article>
-        <article class="skill reveal">
-          <div class="skill-head"><span class="skill-ico"><svg aria-hidden="true"><use href="#i-db"/></svg></span><h3>Bancos de dados</h3></div>
-          <p>Modelagem, consultas e persistência dos dados.</p>
-          <ul class="tags"><li>MySQL</li><li>SQLite</li></ul>
-        </article>
-        <article class="skill reveal">
-          <div class="skill-head"><span class="skill-ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><h3>Análise &amp; BI</h3></div>
-          <p>Relatórios e painéis que respondem perguntas de negócio.</p>
-          <ul class="tags"><li>Looker</li><li>Relatórios em PDF</li><li>PDFKit</li></ul>
-        </article>
-        <article class="skill reveal">
-          <div class="skill-head"><span class="skill-ico"><svg aria-hidden="true"><use href="#i-flow"/></svg></span><h3>Back-end</h3></div>
-          <p>APIs e regras de negócio por trás das aplicações.</p>
-          <ul class="tags"><li>Node.js</li><li>Express</li></ul>
-        </article>
-        <article class="skill reveal">
-          <div class="skill-head"><span class="skill-ico"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><h3>Front-end</h3></div>
-          <p>Interfaces simples para quem vai usar os dados.</p>
-          <ul class="tags"><li>React</li><li>Vite</li><li>HTML5</li><li>CSS3</li><li>Figma</li></ul>
-        </article>
-        <article class="skill reveal">
-          <div class="skill-head"><span class="skill-ico"><svg aria-hidden="true"><use href="#i-check"/></svg></span><h3>Ferramentas</h3></div>
-          <p>Versionamento, produtividade e automação do dia a dia.</p>
-          <ul class="tags"><li>Git</li><li>GitHub</li><li>Microsoft Office</li><li>Automação de processos</li></ul>
-        </article>
-      </div>
+      <dl>
+        <div><dt>Linguagens</dt><dd>Python, SQL, JavaScript</dd></div>
+        <div><dt>Bancos de dados</dt><dd>MySQL, SQLite</dd></div>
+        <div><dt>Análise e BI</dt><dd>Looker, relatórios em PDF</dd></div>
+        <div><dt>Back-end</dt><dd>Node.js, Express</dd></div>
+        <div><dt>Front-end</dt><dd>React, Vite, HTML, CSS, Figma</dd></div>
+        <div><dt>Rotina</dt><dd>Git, GitHub, Microsoft Office</dd></div>
+      </dl>
     </div>
   </section>
 
-  <!-- ================= PROJETOS ================= -->
-  <section class="block" id="projetos" aria-labelledby="proj-t">
-    <div class="wrap">
-      <p class="eyebrow">projetos</p>
-      <h2 id="proj-t">Projetos em destaque</h2>
-      <p class="section-lead">Projetos do meu GitHub, com código aberto para quem quiser ver.</p>
-
-      <div class="filters" role="group" aria-label="Filtrar projetos">
-        <button class="filter" aria-pressed="true" data-filter="all">Todos</button>
-        <button class="filter" aria-pressed="false" data-filter="dados">Dados &amp; Back-end</button>
-        <button class="filter" aria-pressed="false" data-filter="web">Web</button>
-      </div>
-
-      <div class="projects" id="project-list">
-        <!-- Projeto 1 -->
-        <article class="project" data-cat="dados" style="--i:0">
-          <div class="thumb" aria-hidden="true">
-            <span class="badge">full stack</span>
-            <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet">
-              <rect width="400" height="200" fill="#141417"/>
-              <g fill="none" stroke="#2E2E33" stroke-width="1.5">
-                <rect x="36" y="36" width="150" height="128" rx="10"/>
-                <rect x="52" y="64" width="118" height="18" rx="4"/><rect x="52" y="92" width="118" height="18" rx="4"/><rect x="52" y="120" width="118" height="18" rx="4"/>
-                <rect x="216" y="36" width="150" height="128" rx="10"/>
-                <path d="M216 66H366M216 96H366M216 126H366"/>
-              </g>
-              <g font-family="JetBrains Mono, monospace" font-size="10" fill="#A1A1AA">
-                <text x="52" y="56">ECF / Cupom / CPF</text><text x="230" y="56">registros</text>
-                <text x="230" y="85">123.***.***-09</text><text x="230" y="115">456.***.***-21</text><text x="230" y="145">789.***.***-33</text>
-              </g>
-              <g fill="#7FA2F0"><circle cx="350" cy="81" r="4"/><circle cx="350" cy="111" r="4"/><circle cx="350" cy="141" r="4"/></g>
-              <path d="M186 100h30" stroke="#7FA2F0" stroke-width="2" fill="none"/>
-            </svg>
-          </div>
-          <div class="project-body">
-            <span class="p-num"><b>01</b> / 04</span>
-            <h3>Sistema de Controle de Promoção</h3>
-            <p><strong>Problema:</strong> a promoção de chaveiros Shibata × Powerade era controlada em planilhas, um processo lento e sujeito a erros. <strong>Solução:</strong> uma aplicação fullstack criada do zero, com registro por ECF, cupom e CPF, validação real de CPF, bloqueio de duplicados, listagem em tempo real e relatório em PDF.</p>
-            <div class="impact"><svg aria-hidden="true"><use href="#i-trend"/></svg><span>Post de maior alcance do perfil: <b>12 mil+ impressões</b></span></div>
-            <ul class="tags"><li>React</li><li>Vite</li><li>Node.js</li><li>Express</li><li>SQLite</li><li>PDFKit</li></ul>
-            <div class="project-links">
-              <a class="btn btn-ghost btn-sm" href="https://github.com/kaykycomk/Chaveiro-Copa-do-Mundo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>Código</a>
-              <a class="btn btn-ghost btn-sm" href="https://lnkd.in/dsyM4hiY" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-in"/></svg>Ver post</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Projeto 2 -->
-        <article class="project" data-cat="dados" style="--i:1">
-          <div class="thumb" aria-hidden="true">
-            <span class="badge">python</span>
-            <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet">
-              <rect width="400" height="200" fill="#141417"/>
-              <g font-family="JetBrains Mono, monospace" font-size="12">
-                <text x="40" y="46" fill="#71717A">$ python app.py</text>
-                <text x="40" y="74" fill="#7FA2F0">== CONTROLE DE ESTOQUE ==</text>
-                <text x="40" y="98" fill="#A1A1AA">1. Pesquisar produto</text>
-                <text x="40" y="118" fill="#A1A1AA">2. Listar todos</text>
-                <text x="40" y="138" fill="#A1A1AA">3. Incluir  4. Alterar</text>
-                <text x="40" y="158" fill="#A1A1AA">5. Excluir  0. Sair</text>
-                <text x="40" y="182" fill="#FAFAFA">&gt; _</text>
-              </g>
-            </svg>
-          </div>
-          <div class="project-body">
-            <span class="p-num"><b>02</b> / 04</span>
-            <h3>Controle de Estoque</h3>
-            <p>Aplicação em Python para gerenciar produtos por um menu interativo no terminal, com pesquisa, listagem, inclusão, alteração e exclusão.</p>
-            <div class="impact"><svg aria-hidden="true"><use href="#i-check"/></svg><span>CRUD completo com <b>persistência em arquivo</b></span></div>
-            <ul class="tags"><li>Python</li><li>CLI</li><li>CRUD</li></ul>
-            <div class="project-links">
-              <a class="btn btn-ghost btn-sm" href="https://github.com/kaykycomk/Controle-de-Estoque" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>Código</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Projeto 3 -->
-        <article class="project" data-cat="web" style="--i:2">
-          <div class="thumb" aria-hidden="true">
-            <span class="badge">web</span>
-            <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet">
-              <rect width="400" height="200" fill="#141417"/>
-              <g fill="none" stroke="#2E2E33" stroke-width="1.5"><rect x="60" y="24" width="280" height="152" rx="10"/><path d="M60 46H340"/></g>
-              <g fill="#2E2E33"><circle cx="74" cy="35" r="3"/><circle cx="85" cy="35" r="3"/><circle cx="96" cy="35" r="3"/></g>
-              <rect x="80" y="64" width="120" height="12" rx="3" fill="#FAFAFA" opacity=".85"/>
-              <rect x="80" y="84" width="96" height="8" rx="3" fill="#52525B"/>
-              <rect x="80" y="98" width="110" height="8" rx="3" fill="#52525B"/>
-              <rect x="80" y="118" width="54" height="18" rx="5" fill="#7FA2F0"/>
-              <rect x="220" y="62" width="100" height="78" rx="8" fill="#232326"/>
-              <g fill="#232326"><rect x="80" y="150" width="72" height="12" rx="3"/><rect x="164" y="150" width="72" height="12" rx="3"/><rect x="248" y="150" width="72" height="12" rx="3"/></g>
-            </svg>
-          </div>
-          <div class="project-body">
-            <span class="p-num"><b>03</b> / 04</span>
-            <h3>Tecboard: Landing Page</h3>
-            <p>Landing page construída a partir de um protótipo no Figma, com foco em HTML semântico, estilização e responsividade. Feita no curso de HTML e CSS da Alura.</p>
-            <div class="impact"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Do protótipo ao código, <b>responsiva</b></span></div>
-            <ul class="tags"><li>HTML5</li><li>CSS3</li><li>Media Queries</li><li>Figma</li></ul>
-            <div class="project-links">
-              <a class="btn btn-ghost btn-sm" href="https://github.com/kaykycomk/Landing-Page-Alura-" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>Código</a>
-              <a class="btn btn-ghost btn-sm" href="https://lnkd.in/dUbGQeiW" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ext"/></svg>Ver projeto</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Projeto 4 -->
-        <article class="project" data-cat="web" style="--i:3">
-          <div class="thumb" aria-hidden="true">
-            <span class="badge">javascript</span>
-            <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet">
-              <rect width="400" height="200" fill="#141417"/>
-              <rect x="140" y="16" width="120" height="168" rx="12" fill="none" stroke="#2E2E33" stroke-width="1.5"/>
-              <rect x="152" y="28" width="96" height="30" rx="6" fill="#232326"/>
-              <text x="240" y="49" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="14" fill="#FAFAFA">1.337</text>
-              <g fill="#232326">
-                <rect x="152" y="68" width="20" height="20" rx="4"/><rect x="178" y="68" width="20" height="20" rx="4"/><rect x="204" y="68" width="20" height="20" rx="4"/>
-                <rect x="152" y="94" width="20" height="20" rx="4"/><rect x="178" y="94" width="20" height="20" rx="4"/><rect x="204" y="94" width="20" height="20" rx="4"/>
-                <rect x="152" y="120" width="20" height="20" rx="4"/><rect x="178" y="120" width="20" height="20" rx="4"/><rect x="204" y="120" width="20" height="20" rx="4"/>
-                <rect x="152" y="146" width="46" height="20" rx="4"/><rect x="204" y="146" width="20" height="20" rx="4"/>
-              </g>
-              <g fill="#52525B"><rect x="230" y="68" width="18" height="20" rx="4"/><rect x="230" y="94" width="18" height="20" rx="4"/><rect x="230" y="120" width="18" height="20" rx="4"/></g>
-              <rect x="230" y="146" width="18" height="20" rx="4" fill="#7FA2F0"/>
-            </svg>
-          </div>
-          <div class="project-body">
-            <span class="p-num"><b>04</b> / 04</span>
-            <h3>Calculadora JavaScript</h3>
-            <p>Calculadora web com interface própria e lógica das operações escrita em JavaScript puro.</p>
-            <div class="impact"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Lógica e interface em <b>JS puro</b></span></div>
-            <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
-            <div class="project-links">
-              <a class="btn btn-ghost btn-sm" href="https://github.com/kaykycomk/Calculadora_JavaScript" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>Código</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Em breve: troque por um projeto novo quando publicar -->
-        <article class="project soon" data-cat="dados" style="--i:4">
-          <div class="thumb" aria-hidden="true">
-            <span class="badge">em breve</span>
-            <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet">
-              <rect width="400" height="200" fill="#09090B"/>
-              <g fill="none" stroke="#2E2E33" stroke-width="1.5" stroke-dasharray="6 6">
-                <rect x="40" y="40" width="90" height="120" rx="10"/><rect x="155" y="40" width="90" height="120" rx="10"/><rect x="270" y="40" width="90" height="120" rx="10"/>
-              </g>
-              <g font-family="JetBrains Mono, monospace" font-size="11" fill="#71717A" text-anchor="middle">
-                <text x="85" y="104">SQL</text><text x="200" y="104">pipeline</text><text x="315" y="104">dashboard</text>
-              </g>
-              <g stroke="#7FA2F0" stroke-width="2" fill="none"><path d="M130 100h25M245 100h25"/></g>
-            </svg>
-          </div>
-          <div class="project-body">
-            <span class="p-num"><b>próximos</b> / em construção</span>
-            <h3>Novos projetos de dados</h3>
-            <p>Estou preparando projetos focados em dados: análises com SQL, pipelines em Python e dashboards. Eles vão aparecer aqui assim que forem publicados.</p>
-            <div class="impact"><svg aria-hidden="true"><use href="#i-flow"/></svg><span>Do dado bruto ao <b>dashboard</b></span></div>
-            <ul class="tags"><li>SQL</li><li>Python</li><li>Pipelines</li><li>Dashboards</li></ul>
-            <div class="project-links">
-              <a class="btn btn-ghost btn-sm" href="https://github.com/kaykycomk" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>Acompanhar no GitHub</a>
-            </div>
-          </div>
-        </article>
-      </div>
+  <!-- Sobre -->
+  <section class="wrap about" id="sobre" aria-labelledby="sobre-t">
+    <h2 id="sobre-t">Do dado bruto ao insight</h2>
+    <div>
+      <p>Trabalho na área de Inteligência de Dados do Shibata Supermercados, usando SQL, Looker e automação de processos para transformar dados em informação útil para a tomada de decisão.</p>
+      <p>Curso Análise e Desenvolvimento de Sistemas na UMC, com estudos direcionados para Análise e Engenharia de Dados.</p>
+      <p>Gosto de construir soluções de ponta a ponta, da modelagem do banco de dados à entrega da informação.</p>
     </div>
   </section>
 
-  <!-- ================= FORMAÇÃO / EXPERIÊNCIA ================= -->
-  <section class="block" id="experiencia" aria-labelledby="exp-t">
-    <div class="wrap">
-      <p class="eyebrow">experiência</p>
-      <h2 id="exp-t">Trajetória</h2>
-      <p class="section-lead">Onde trabalhei e o que fiz.</p>
-      <ol class="timeline">
-        <li class="tl-item reveal">
-          <div class="tl-when">set. 2026 — atual</div>
-          <h3>Auxiliar Administrativo de Inteligência de Dados</h3>
-          <div class="tl-org">Shibata Supermercados · Tempo integral · Presencial</div>
-          <ul>
-            <li>Uso de SQL, Looker e automação de processos para gerar informação para a tomada de decisão.</li>
-          </ul>
-          <ul class="tags"><li>SQL</li><li>Looker</li><li>Microsoft Office</li><li>Automação</li></ul>
-        </li>
-        <li class="tl-item reveal">
-          <div class="tl-when">ago. 2023 — atual</div>
-          <h3>Supervisor Fiscal</h3>
-          <div class="tl-org">Shibata Supermercados</div>
-          <ul>
-            <li>Responsável, orientador e gestor da frente de caixa.</li>
-            <li>Resolução de problemas da operação, orientando e auxiliando os colaboradores.</li>
-          </ul>
-          <ul class="tags"><li>Gestão de equipe</li><li>Resolução de problemas</li></ul>
-        </li>
-        <li class="tl-item past reveal">
-          <div class="tl-when">mar. 2022 — jul. 2023</div>
-          <h3>Técnico de Manutenção de Computadores</h3>
-          <div class="tl-org">TranceTec Assistência Técnica</div>
-          <ul class="tags"><li>Hardware</li><li>Suporte técnico</li></ul>
-        </li>
-      </ol>
-
-      <h3 class="sub-h" id="formacao">Formação</h3>
-      <ol class="timeline">
-        <li class="tl-item reveal">
-          <div class="tl-when">Em andamento</div>
-          <h3>Análise e Desenvolvimento de Sistemas</h3>
-          <div class="tl-org">Universidade de Mogi das Cruzes (UMC)</div>
-        </li>
-        <li class="tl-item past reveal">
-          <div class="tl-when">Curso</div>
-          <h3>HTML e CSS</h3>
-          <div class="tl-org">Alura</div>
-        </li>
-      </ol>
-    </div>
+  <!-- Trajetória -->
+  <section class="wrap path" id="trajetoria" aria-labelledby="exp-t">
+    <h2 id="exp-t">Trajetória</h2>
+    <ol>
+      <li>
+        <p class="when">set. 2026 até hoje</p>
+        <div><h3>Auxiliar Administrativo de Inteligência de Dados</h3><p class="org">Shibata Supermercados</p>
+        <p>Uso de SQL, Looker e automação de processos para gerar informação para a tomada de decisão.</p></div>
+      </li>
+      <li>
+        <p class="when">ago. 2023 até hoje</p>
+        <div><h3>Supervisor Fiscal</h3><p class="org">Shibata Supermercados</p>
+        <p>Responsável, orientador e gestor da frente de caixa. Resolução de problemas da operação, orientando e auxiliando os colaboradores.</p></div>
+      </li>
+      <li>
+        <p class="when">mar. 2022 a jul. 2023</p>
+        <div><h3>Técnico de Manutenção de Computadores</h3><p class="org">TranceTec Assistência Técnica</p>
+        <p>Hardware e suporte técnico.</p></div>
+      </li>
+    </ol>
+    <h2 class="edu">Formação</h2>
+    <ol>
+      <li><p class="when">Em andamento</p><div><h3>Análise e Desenvolvimento de Sistemas</h3><p class="org">Universidade de Mogi das Cruzes (UMC)</p></div></li>
+      <li><p class="when">Curso</p><div><h3>HTML e CSS</h3><p class="org">Alura</p></div></li>
+    </ol>
   </section>
 
-  <!-- ================= CONTATO ================= -->
-  <section class="block" id="contato" aria-labelledby="ct-t">
+  <!-- Contato -->
+  <section class="contact" id="contato" aria-labelledby="ct-t">
     <div class="wrap">
-      <div class="contact-card reveal">
-        <p class="eyebrow">contato</p>
-        <h2 id="ct-t">Vamos conversar?</h2>
-        <p class="section-lead">Estou aberto a vagas, estágios e trocas sobre dados. Me chama no LinkedIn.</p>
-        <div class="hero-cta" style="justify-content:center">
-          <a class="btn btn-primary" href="https://www.linkedin.com/in/kaykycomk/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-in"/></svg>Falar no LinkedIn</a>
-          <a class="btn btn-ghost" href="https://github.com/kaykycomk" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>Ver GitHub</a>
-        </div>
-        <div class="copy-hint" id="copy-hint" role="status" aria-live="polite"></div>
-        <div class="socials">
-          <a class="icon-btn" href="https://github.com/kaykycomk" aria-label="GitHub" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg></a>
-          <a class="icon-btn" href="https://www.linkedin.com/in/kaykycomk/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-in"/></svg></a>
-        </div>
+      <h2 id="ct-t">Vamos conversar?</h2>
+      <p>Estou aberto a vagas, estágios e trocas sobre dados. Moro em Poá, São Paulo.</p>
+      <div class="actions">
+        <a class="btn btn-light" href="https://www.linkedin.com/in/kaykycomk/" target="_blank" rel="noopener">Falar no LinkedIn</a>
+        <a class="btn btn-line" href="https://github.com/kaykycomk" target="_blank" rel="noopener">Ver GitHub</a>
       </div>
+      <footer>© <span id="ano">2026</span> Kayky Rodrigues</footer>
     </div>
   </section>
 </main>
-
-<footer>
-  <div class="wrap foot">
-    <span>© <span id="year"></span> Kayky Rodrigues</span>
-    <span class="mono">feito com SQL, café e HTML</span>
-  </div>
-</footer>
-
-<script>
-(function () {
-  // Ano no rodapé
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  // Borda da nav ao rolar
-  var nav = document.getElementById('nav');
-  var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  // Revelar ao rolar
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var items = document.querySelectorAll('.reveal');
-  if (reduce || !('IntersectionObserver' in window)) {
-    items.forEach(function (el) { el.classList.add('in'); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e, i) {
-        if (e.isIntersecting) {
-          setTimeout(function () { e.target.classList.add('in'); }, i * 60);
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    items.forEach(function (el) { io.observe(el); });
-  }
-
-  // Filtro de projetos
-  var filters = document.querySelectorAll('.filter');
-  var projects = document.querySelectorAll('.project');
-  filters.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var f = btn.dataset.filter;
-      filters.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-      projects.forEach(function (p) {
-        p.hidden = !(f === 'all' || p.dataset.cat === f);
-        p.classList.add('in');
-      });
-    });
-  });
-
-  // Copiar e-mail
-  var copyBtn = document.getElementById('copy-email');
-  var hint = document.getElementById('copy-hint');
-  if (copyBtn) copyBtn.addEventListener('click', function () {
-    var email = copyBtn.dataset.email;
-    var done = function () { hint.textContent = '✓ e-mail copiado'; setTimeout(function () { hint.textContent = ''; }, 2500); };
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(email).then(done, function () { hint.textContent = email; });
-    } else { hint.textContent = email; }
-  });
-})();
-</script>
+<script src="script.js"></script>
 </body>
 </html>
